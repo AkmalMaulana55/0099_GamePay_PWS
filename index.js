@@ -7,6 +7,11 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+const { spec, html } = require("./docs/swagger");
+app.get("/", (req, res) => res.json({ message: "GamePay API", docs: "/api-docs" }));
+app.get("/api-docs.json", (req, res) => res.json(spec));
+app.get("/api-docs", (req, res) => res.type("html").send(html));
+
 let databaseReady = false;
 let databasePromise = null;
 
